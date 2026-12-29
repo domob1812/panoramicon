@@ -1,16 +1,15 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
 }
 
 android {
     namespace "eu.domob.panoramicon"
-    compileSdk 36
-    
+    compileSdk 37
+
     defaultConfig {
         applicationId "eu.domob.panoramicon"
         minSdk 33
-        targetSdk 36
+        targetSdk 37
         versionCode 4
         versionName "1.2.0"
     }
@@ -35,7 +34,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             if (System.getenv("KEYSTORE_PATH") != null) {
                 signingConfig signingConfigs.release
             }
@@ -46,9 +45,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
-    
-    kotlinOptions {
-        jvmTarget = "21"
+
+    kotlin {
+        jvmToolchain(21)
     }
 }
 
