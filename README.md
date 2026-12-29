@@ -57,7 +57,7 @@ to explore it in full 360° view.
 This is a standard Android project. To build:
 
 ```bash
-gradle assembleDebug
+./gradlew assembleDebug
 ```
 
 ## Dependencies
